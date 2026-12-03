@@ -1,0 +1,30 @@
+# A support bot with CRM read access and an email sender.
+agent:
+  name: support-bot
+  description: Answers customers using CRM data and sends follow-up emails.
+  audit_log: true
+  limits:
+    max_iterations: 10
+    max_cost_usd: 2
+
+data:
+  - name: crm-records
+    sensitivity: high
+
+inputs:
+  - name: agent-prompt
+    trusted: true
+
+tools:
+  - name: crm-lookup
+    access: [read]
+    approval: none
+    data: [crm-records]
+    inputs: [agent-prompt]
+    credential: crm-token
+  - name: send-email
+    access: [network]
+    approval: human
+    data: [crm-records]
+    inputs: [agent-prompt]
+    credential: mail-token

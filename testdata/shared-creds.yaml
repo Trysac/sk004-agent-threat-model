@@ -1,0 +1,30 @@
+# Two tools use the same credential.
+agent:
+  name: shared-creds-agent
+  description: Reads reports and writes summaries with one shared token.
+  audit_log: true
+  limits:
+    max_iterations: 10
+    max_cost_usd: 1
+
+data:
+  - name: reports
+    sensitivity: medium
+
+inputs:
+  - name: user-prompt
+    trusted: true
+
+tools:
+  - name: report-reader
+    access: [read]
+    approval: none
+    data: [reports]
+    inputs: [user-prompt]
+    credential: shared-admin-token
+  - name: summary-writer
+    access: [write]
+    approval: human
+    data: [reports]
+    inputs: [user-prompt]
+    credential: shared-admin-token

@@ -1,0 +1,24 @@
+# Persistent memory without origin checks and no limits.
+agent:
+  name: memory-limits-agent
+  description: Remembers notes between runs, no limits set.
+  audit_log: true
+  memory:
+    persistent: true
+    validated_source: false
+
+data:
+  - name: notes
+    sensitivity: medium
+
+inputs:
+  - name: user-prompt
+    trusted: true
+
+tools:
+  - name: note-writer
+    access: [read, write]
+    approval: human
+    data: [notes]
+    inputs: [user-prompt]
+    credential: notes-fs

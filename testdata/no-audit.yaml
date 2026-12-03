@@ -1,0 +1,23 @@
+# Same agent as safe-readonly but nothing is logged.
+agent:
+  name: no-audit-agent
+  description: Reads and writes notes but keeps no action log.
+  limits:
+    max_iterations: 10
+    max_cost_usd: 1
+
+data:
+  - name: notes
+    sensitivity: medium
+
+inputs:
+  - name: user-prompt
+    trusted: true
+
+tools:
+  - name: note-writer
+    access: [read, write]
+    approval: human
+    data: [notes]
+    inputs: [user-prompt]
+    credential: notes-fs

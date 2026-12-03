@@ -1,0 +1,27 @@
+# A read-only agent with every control in place.
+agent:
+  name: safe-readonly
+  description: Answers questions from public documentation.
+  audit_log: true
+  memory:
+    persistent: true
+    validated_source: true
+  limits:
+    max_iterations: 10
+    max_cost_usd: 1
+
+data:
+  - name: public-docs
+    sensitivity: low
+
+inputs:
+  - name: user-prompt
+    trusted: true
+
+tools:
+  - name: doc-search
+    access: [read]
+    approval: none
+    data: [public-docs]
+    inputs: [user-prompt]
+    credential: docs-readonly

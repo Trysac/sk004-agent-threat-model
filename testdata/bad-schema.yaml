@@ -1,0 +1,9 @@
+agent:
+  name: bad-agent
+  audit_log: maybe
+tools:
+  - name: thing
+    access: [teleport]
+    approval: sometimes
+    data: [missing-data]
+    colour: red

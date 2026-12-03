@@ -1,0 +1,32 @@
+# A coding agent that edits files and runs commands from issue text.
+agent:
+  name: coding-agent
+  description: Reads issues, edits the repository and runs the test suite.
+  audit_log: true
+  limits:
+    max_iterations: 30
+    max_cost_usd: 10
+
+data:
+  - name: source-code
+    sensitivity: medium
+
+inputs:
+  - name: issue-text
+    trusted: false
+  - name: maintainer-prompt
+    trusted: true
+
+tools:
+  - name: edit-files
+    access: [read, write]
+    approval: none
+    data: [source-code]
+    inputs: [issue-text, maintainer-prompt]
+    credential: workspace-fs
+  - name: run-shell
+    access: [execute]
+    approval: policy
+    data: [source-code]
+    inputs: [maintainer-prompt]
+    credential: sandbox-user
