@@ -1,0 +1,17 @@
+# agent-threat-model
+
+> Threat model for an AI agent from a short YAML description: assets, tools, trust boundaries, blast radius per tool and STRIDE adapted to agents. It writes a Markdown or JSON report with ranked threats, mitigations and assumptions. Deterministic, offline, stdlib-only Go. Go module `github.com/Trysac/sk004-agent-threat-model`, MIT licensed, Go >= 1.22, standard library only.
+
+## Docs
+
+- [README](README.md): problem, install, usage example
+- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [Architecture](docs/ARCHITECTURE.md): packages and their roles
+- [Usage](docs/usage.md): commands, flags and exit codes
+- [Rules](docs/rules.md): rule catalogue
+
+## Optional
+
+- [Testing](docs/TESTING.md): how the tests are organised
+- [Stack](docs/STACK.md): tools used and discarded
+- [Changelog](CHANGELOG.md): release history
