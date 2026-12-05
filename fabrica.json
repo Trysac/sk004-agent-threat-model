@@ -1,0 +1,1 @@
+{"lang": "go", "package": "github.com/Trysac/sk004-agent-threat-model", "commands": {"install": [["go", "mod", "download"]], "check": [["go", "run", "./scripts/check"]]}}
