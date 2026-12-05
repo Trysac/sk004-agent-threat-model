@@ -1,6 +1,8 @@
 ---
 name: agent-threat-model
 description: "Build a threat model for an AI agent: assets, tools, trust boundaries, permissions, blast radius, STRIDE adapted to agents. Produces a Markdown report with ranked threats and mitigations. Use when designing a new agent, granting it tools, or preparing a security review."
+metadata:
+  version: "1.0.0"
 ---
 
 # Agent threat model (lite)
@@ -15,6 +17,14 @@ Build a threat model for an AI agent from a short description of what it can tou
 - "Write the security section for our agent design doc."
 
 It works from what you tell it. It never runs the agent and never touches your systems.
+
+## When NOT to use
+
+- Checking an existing config for concrete misconfigurations: agent-config-audit (settings) or mcp-security-review (`.mcp.json`) give line-level findings; a threat model does not.
+- Systems with no model or tool calling, such as a plain web app or API: classic STRIDE or a standard application threat model fits better.
+- Penetration testing or verifying that a mitigation works: this skill reasons from a description and never exercises the agent.
+- No reliable description of the agent's tools, data and credentials: gather that inventory first, because the model is only as good as its inputs.
+- Compliance evidence that needs a formal framework (ISO 27001, SOC 2 control mapping): use the framework's own templates; this report is an engineering artifact.
 
 ## Flow
 
