@@ -12,6 +12,18 @@ go install github.com/Trysac/sk004-agent-threat-model/cmd/agent-threat-model@lat
 go build -o agent-threat-model ./cmd/agent-threat-model
 ```
 
+## Use it in an agent
+
+The skill is the folder `skill/agent-threat-model/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk004-agent-threat-model.git
+mkdir -p ~/.claude/skills
+cp -r sk004-agent-threat-model/skill/agent-threat-model ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Threat model my coding agent.") or call it by name: `/agent-threat-model`.
+
 ## Usage
 
 ```
